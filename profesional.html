@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Favicons -->
+  <link href="fav-ico.png" rel="icon" />
+  <link href="fav-ico.png" rel="apple-touch-icon" />
+  <title>Kuis Mode Profesional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin:0;background:black;color:white;
+      font-family:'Orbitron',sans-serif;overflow:hidden;
+    }
+    #starfield{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+    .quiz-container{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      height:100vh;text-align:center;gap:1rem;padding:1rem;
+    }
+    h2{
+      margin-bottom:0.5rem;text-shadow:0 0 10px #0ff;
+    }
+    #timer{color:#ff0;margin-bottom:0.5rem;font-size:1.1rem;}
+    .question-img{width:180px;height:180px;object-fit:contain;transition:0.5s;}
+    .question-card{
+      background:rgba(0,0,0,0.4);
+      border:2px solid rgba(0,255,255,0.4);
+      border-radius:15px;
+      padding:1rem 1.5rem;
+      max-width:480px;
+      backdrop-filter:blur(6px);
+      box-shadow:0 0 20px rgba(0,255,255,0.2);
+    }
+    .question-text{font-size:1.1rem;line-height:1.6rem;}
+    .question-text ul{list-style:none;padding:0;margin:0;}
+    .question-text li{
+      margin:0.3rem 0;padding-left:1.2rem;text-align:left;position:relative;
+    }
+    .question-text li::before{
+      content:"★";position:absolute;left:0;color:#0ff;font-size:0.8rem;top:0.2rem;
+    }
+    #choices{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0.8rem;
+      width:100%;
+      max-width:400px;
+    }
+    .choice-btn{
+      background:rgba(0,255,255,0.15);
+      border:2px solid #0ff;
+      color:#0ff;
+      padding:0.7rem 1rem;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1rem;
+      min-height:50px;
+    }
+    .choice-btn:hover{background:#0ff;color:black;}
+    #progress{margin-top:0.5rem;font-size:1rem;opacity:0.8;}
+    @media(max-width:400px){
+      #choices{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="quiz-container">
+    <h2>Mode Profesional</h2>
+    <div id="timer"></div>
+    <img id="question-img" class="question-img" alt="planet">
+    <div class="question-card">
+      <div id="question-text" class="question-text"></div>
+    </div>
+    <div id="choices"></div>
+    <div id="progress"></div>
+    <button id="backBtn" class="choice-btn single-btn">Kembali ke Menu</button>
+  </div>
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
